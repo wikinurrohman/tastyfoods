@@ -1,0 +1,162 @@
+@import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ===============================
+   BASE
+   =============================== */
+@layer base {
+    body {
+        font-family: 'Montserrat', sans-serif;
+        @apply text-base text-gray-800 leading-relaxed;
+    }
+
+    h1 {
+        @apply text-4xl font-bold text-gray-900;
+    }
+
+    h2 {
+        @apply text-2xl font-bold text-gray-800;
+    }
+
+    p {
+        @apply text-base text-gray-700 mb-4;
+    }
+}
+
+/* ===============================
+   CHATBOT COMPONENTS
+   =============================== */
+@layer components {
+
+    /* Floating Button */
+    #chatbot-btn {
+        position: fixed;
+        bottom: 20px;
+        right: 20px;
+        width: 56px;
+        height: 56px;
+        background: #facc15;
+        color: white;
+        border-radius: 50%;
+        font-size: 24px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        cursor: pointer;
+        box-shadow: 0 8px 20px rgba(0, 0, 0, .25);
+        z-index: 9999;
+    }
+
+    /* Popup Container */
+    #chatbot-popup {
+        position: fixed;
+        bottom: 90px;
+        right: 20px;
+        width: 360px;
+        height: 520px;
+        background: #fefce8;
+        border-radius: 18px;
+        box-shadow: 0 20px 40px rgba(0, 0, 0, .3);
+        display: flex;
+        flex-direction: column;
+        z-index: 9999;
+        font-family: 'Montserrat', sans-serif;
+    }
+
+    /* Header */
+    .chat-header {
+        background: #facc15;
+        color: white;
+        padding: 14px 16px;
+        border-radius: 18px 18px 0 0;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+    }
+
+    .chat-title {
+        font-size: 14px;
+        line-height: 1.2;
+    }
+
+    .chat-status {
+        display: block;
+        font-size: 12px;
+        color: #fef3c7;
+    }
+
+    .chat-close {
+        cursor: pointer;
+        font-size: 18px;
+    }
+
+    /* Body */
+    .chat-body {
+        flex: 1;
+        padding: 14px;
+        overflow-y: auto;
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+        background: #fefce8;
+    }
+
+    /* Bubble */
+    .bubble {
+        max-width: 75%;
+        padding: 10px 14px;
+        border-radius: 14px;
+        font-size: 14px;
+        line-height: 1.4;
+    }
+
+    .bubble.bot {
+        background: #ffffff;
+        align-self: flex-start;
+        border-top-left-radius: 4px;
+    }
+
+    .bubble.user {
+        background: #facc15;
+        color: white;
+        align-self: flex-end;
+        border-top-right-radius: 4px;
+    }
+
+    /* Footer */
+    .chat-footer {
+        padding: 10px;
+        display: flex;
+        gap: 8px;
+        background: white;
+        border-top: 1px solid #fcd34d;
+        border-radius: 0 0 18px 18px;
+    }
+
+    .chat-footer input {
+        flex: 1;
+        padding: 10px 12px;
+        border-radius: 20px;
+        border: 1px solid #fcd34d;
+        outline: none;
+        font-size: 14px;
+    }
+
+    .chat-footer button {
+        width: 40px;
+        height: 40px;
+        background: #facc15;
+        color: white;
+        border: none;
+        border-radius: 50%;
+        cursor: pointer;
+        font-size: 16px;
+    }
+
+    .chat-body {
+        scroll-behavior: smooth;
+    }
+}
